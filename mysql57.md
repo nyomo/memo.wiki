@@ -1,3 +1,25 @@
+
+### rootのパスワードを変える
+
+rootの初期パスワードが初回起動時に勝手に作られるのでログからそれを探してくる
+```
+cat /var/log/mysqld.log | grep 'temporary password is generated for root'|tail -1 |cut -d '@' -f 2|cut -d ' ' -f 2
+```
+こう？
+
+ansibleでこうすると
+```
+- name: get mysql initial root password
+  shell: cat /var/log/mysqld.log | grep 'temporary password is generated for root'|tail -1 |cut -d '@' -f 2|cut -d ' ' -f 2
+  register: mysqld_root_init_pass
+  changed_when: no
+- name: debug
+  debug: var=mysqld_root_init_pass
+```
+mysqld_root_init_pass.stdoutに初期パスワードが入ってる
+
+### Dockerで起動する
+
 AnsibleでMySQL5.7をインストールする奴をMoleculeで動作チェックしたいけどDockerだからsystemdが動かない
 
 systemdでmysqlを起動させる為のファイル探し
