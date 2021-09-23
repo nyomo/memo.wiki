@@ -1,5 +1,5 @@
 
-### rootのパスワードを変える
+## rootのパスワードを変える
 
 rootの初期パスワードが初回起動時に勝手に作られるのでログからそれを探してくる
 ```
@@ -30,7 +30,7 @@ fatal: [docker]: FAILED! => {"changed": true, "cmd": "mysql -u root -p'*YY&8(vaa
 ```
 
 
-### Dockerで起動する
+## Dockerで起動する
 
 AnsibleでMySQL5.7をインストールする奴をMoleculeで動作チェックしたいけどDockerだからsystemdが動かない
 
