@@ -27,7 +27,7 @@ Initialization of mysqld failed: 0
 あと、mysqld.serviceを良く見たら `ExecStartPre=/usr/bin/mysqld_pre_systemd` って書いてあったのでまずはこれを実行しないと駄目そうだった
 https://qiita.com/shimacpyon/items/50d9a688f88db416d518 がわかりやすかった
 
-1. /usr/bin/mysqld_pre_systemd
-1. sudo -u mysql /usr/sbin/mysqld --daemonize --pid-file=/var/run/mysqld/mysqld.pid --explicit_defaults_for_timestamp`
+1. `/usr/bin/mysqld_pre_systemd`
+1. `sudo -u mysql /usr/sbin/mysqld --daemonize --pid-file=/var/run/mysqld/mysqld.pid --explicit_defaults_for_timestamp`
 
 かな
