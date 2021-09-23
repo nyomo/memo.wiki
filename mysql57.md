@@ -18,6 +18,18 @@ ansibleでこうすると
 ```
 mysqld_root_init_pass.stdoutに初期パスワードが入ってる
 
+### rootの初期パスワードの変更はansibleのmysql_userからだと期限切れと言われるので
+
+```
+mysql -u root -p'{{ mysqld_root_init_pass.stdout }}' --connect-expired-password -e "set password for root@'localhost'=password('{{ mysql_root_password }}');"
+```
+
+### パスワードの難しさチェックに通らなかった場合
+```
+fatal: [docker]: FAILED! => {"changed": true, "cmd": "mysql -u root -p'*YY&8(vaaY*g' --connect-expired-password -e \"set password for root@'localhost'=password('hogehoge_p1&');\"\n", "delta": "0:00:00.202041", "end": "2021-09-23 04:45:20.046665", "msg": "non-zero return code", "rc": 1, "start": "2021-09-23 04:45:19.844624", "stderr": "mysql: [Warning] Using a password on the command line interface can be insecure.\nERROR 1819 (HY000) at line 1: Your password does not satisfy the current policy requirements", "stderr_lines": ["mysql: [Warning] Using a password on the command line interface can be insecure.", "ERROR 1819 (HY000) at line 1: Your password does not satisfy the current policy requirements"], "stdout": "", "stdout_lines": []}
+```
+
+
 ### Dockerで起動する
 
 AnsibleでMySQL5.7をインストールする奴をMoleculeで動作チェックしたいけどDockerだからsystemdが動かない
